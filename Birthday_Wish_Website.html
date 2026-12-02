@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#ffd6e7,#e8d5ff,#ffcce0);display:flex;align-items:center;justify-content:center;overflow-x:hidden;color:#743b65;padding:20px}
+.card{width:100%;max-width:430px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border-radius:28px;padding:35px 23px;text-align:center;box-shadow:0 15px 45px rgba(170,90,140,.2);position:relative;z-index:2;border:1px solid white}
+.top{font-size:45px;margin-bottom:12px;animation:bounce 2s infinite}
+h1{font-size:30px;color:#d34d91;margin-bottom:12px}
+.subtitle{font-size:15px;color:#936184;margin-bottom:25px}
+.cake{font-size:75px;margin:15px 0;animation:float 3s ease-in-out infinite}
+.message{background:#fff0f7;padding:20px;border-radius:18px;line-height:1.8;font-size:15px;margin:20px 0;display:none;animation:appear 1s ease}
+button{background:linear-gradient(45deg,#ff65a3,#c77dff);color:white;border:none;padding:14px 27px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px #e9a1d0;transition:.3s}
+button:active{transform:scale(.94)}
+.footer{margin-top:22px;font-size:13px;color:#b66a9b}
+.heart{position:fixed;bottom:-30px;animation:rise 7s linear infinite;opacity:.65;pointer-events:none}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes bounce{50%{transform:scale(1.12)}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){h1{font-size:25px}.card{padding:28px 17px}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top">🎀</div>
+<h1>Happy Birthday!</h1>
+<p class="subtitle">To the most special person in my life ❤️</p>
+<div class="cake">🎂</div>
+<h2 style="color:#d34d91;">Meriiii Jaaaan! 🥹</h2>
+<p style="margin-top:12px;">Today is all about YOU! 🌷</p>
+<button onclick="surprise()">Open Your Surprise 💌</button>
+<div class="message" id="message">
+Happiest Birthday Meriiii Jaaaan! ❤️🎂🧿<br><br>
+God bless you meri jaan 🙏🏻✨ Aapki life hamesha khushiyon se bhari rahe, aapke saare dreams poore hon 🦋 aur aap hamesha aise hi haste muskurate raho 🥹❤️<br><br>
+Aap mere liye bahut zyada special ho. Aapke meri life mein aane ke baad meri life bhi aapki tarah bahut khoobsurat ho gayi hai 🌸<br><br>
+Main bas chahta hoon ki aap hamesha khush raho aur hum aise hi ek doosre ke saath rahein. Saath mein bahut saari beautiful memories banayein aur har birthday ek doosre ke saath celebrate karein 🥰<br><br>
+Hamesha khush rehna meri jaan, kyunki aapki khushi meri sabse pyaari wish hai ❤️<br><br>
+<strong>I loveeee youu sooooo muchh jaana! 💋♾️</strong>
+</div>
+<div class="footer">Made with ❤️ just for you</div>
+</div>
+<script>
+function confettiBurst(){
+ const colors=["#ff4f9a","#ffd166","#c77dff","#ff85a1","#ffffff","#ffb3d1"];
+ for(let i=0;i<120;i++){
+  const piece=document.createElement("div");piece.className="confetti";
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+  piece.style.animationDuration=(2+Math.random()*3)+"s";
+  piece.style.animationDelay=Math.random()*.8+"s";
+  document.body.appendChild(piece);setTimeout(()=>piece.remove(),6000);
+ }
+}
+function surprise(){
+ document.getElementById("message").style.display="block";
+ confettiBurst();
+ document.querySelector("button").innerText="You Are My Happiness! ❤️";
+}
+function createHeart(){
+ const heart=document.createElement("div");heart.className="heart";
+ heart.innerHTML=["❤️","💗","💕","🦋","✨"][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(15+Math.random()*20)+"px";
+ heart.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(heart);setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,500);
+window.addEventListener("load",()=>setTimeout(confettiBurst,500));
+</script>
+</body>
+</html>
